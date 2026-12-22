@@ -51,10 +51,13 @@ tr[data-k]{cursor:pointer}@media(hover:hover){tr[data-k]:hover td{background:var
 .fac{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px}.fac li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .ctl{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end}.ctl label{display:grid;gap:6px;font-weight:700}
 select,input[type=date],input[type=search]{min-height:54px;border:2px solid #8493a3;border-radius:8px;background:#fff;padding:0 12px;font-size:18px;max-width:100%}
-#rg li{display:block;padding:0}#rg button{display:grid;grid-template-columns:170px minmax(0,1fr) 150px 74px 24px;gap:14px;align-items:center;width:100%;background:none;border:0;padding:11px 0;text-align:left}#rg button::after{content:"›";font-size:28px;line-height:1;color:var(--mut);order:9}@media(hover:hover){#rg button:hover{background:var(--soft)}}
+.tb li{display:block;padding:0}.tb button{display:grid;grid-template-columns:170px minmax(0,1fr) 150px 74px 24px;gap:14px;align-items:center;width:100%;background:none;border:0;padding:11px 0;text-align:left}.tb button::after{content:"›";font-size:28px;line-height:1;color:var(--mut);order:9}@media(hover:hover){.tb button:hover{background:var(--soft)}}
 .wa{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 16px;border-radius:8px;background:#0b6b3a;color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.2;white-space:normal}.wa.ot{background:#fff;color:#0b6b3a;border:2px solid #0b6b3a}
 th button{background:none;border:0;padding:6px 0;font-weight:700;text-align:inherit;line-height:1.2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8493a3}th[aria-sort] button{color:var(--c0);text-decoration-color:var(--c0)}td.cs{background:#eef4fb}
 #tb td:nth-child(2){text-align:left;white-space:normal}#tb th:nth-child(2){text-align:left}
+.tb button[aria-pressed=true]{background:#fff2bf;box-shadow:inset 0 0 0 3px var(--navy);border-radius:6px}
+.ap{display:flex;height:12px;gap:2px;margin-top:8px}.ap i{border-radius:2px}
+.ley{font-size:15px;margin:8px 0}.ley span{display:inline-block;margin-right:12px;white-space:nowrap}.ley i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px}
 .mas{min-height:56px;width:100%;border:2px solid var(--navy);border-radius:8px;background:#fff;font-weight:700}
 details{border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px}details li{margin:8px 0}
 footer{padding-block:20px 40px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}footer button{min-height:50px;border:2px solid #8493a3;border-radius:8px;background:#fff;padding:0 18px}
@@ -70,11 +73,21 @@ footer{padding-block:20px 40px;border-top:1px solid var(--line);display:flex;gap
  tr{display:grid;padding:14px 0;border-bottom:2px solid var(--line)}td,td:first-child{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right;white-space:nowrap;min-width:0}
  td:first-child{display:block;text-align:left;font-size:20px;white-space:normal}td::before{content:attr(data-l);color:var(--mut);white-space:normal;text-align:left}td:first-child::before{content:none}
  td small{display:inline;font-size:16px;margin-left:8px}td:first-child small{display:block;margin:2px 0 0}
- #rg button{grid-template-columns:minmax(0,1fr) auto 18px;gap:4px 12px}#rg button::after{order:2}#tb td:nth-child(2){text-align:right}#tb td.w{padding-top:12px}#tb .wa{width:100%}#tb td.w::before{content:none}
+ .tb button{grid-template-columns:minmax(0,1fr) auto 18px;gap:4px 12px}.tb button::after{order:2}#tb td:nth-child(2){text-align:right}#tb td.w{padding-top:12px}#tb .wa{width:100%}#tb td.w::before{content:none}
  .cmp td.r,td.no{display:none}.cmp td.r.cs{display:flex}td.cs{background:none}td.g{font-size:21px;font-weight:700}
  tfoot tr{background:var(--soft);padding:14px 12px;border-top:3px solid var(--navy)}
  tr.det{padding:0;border:0}.det td,.det td:first-child{padding:14px;font-size:18px}.fac{grid-template-columns:1fr}
  .ctl label{flex:1 1 150px}#vCli .ctl label{flex-basis:100%}.ctl input,.ctl select{width:100%}.ctl .an{flex-basis:100%}
+}
+@media(min-width:901px){.ap{display:none}}
+@media(max-width:900px){
+ #cxc .tb button{grid-template-columns:104px minmax(0,1fr) auto 14px;gap:8px;padding:8px 4px;min-height:46px;font-size:16px}#cxc .tb button>*{order:0}#cxc .tb i{height:16px}#cxc .tb b{font-size:17px}#cxc .tb em{display:none}#cxc .tb button::after{order:9;font-size:22px}
+ .k2{grid-template-columns:1fr 1fr;gap:12px}.k2 b{font-size:26px}.k2 span{font-size:16px}
+ .cmp tr:not(.det){grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 0}.cmp tr:not(.det) td:first-child{grid-column:1/-1;padding:0;font-size:18px}
+ .cmp tr:not(.det) td:not(:first-child){display:block;text-align:left;padding:2px 0;font-size:20px}.cmp tr:not(.det) td.r{display:none}.cmp tr:not(.det) td.r.cs{display:block}
+ .cmp td:not(:first-child)::before{display:block;font-size:15px;font-weight:400}.cmp td.cs small{display:none}.fx tr:not(.det) td.cs{color:var(--red);font-weight:700}.fx.f0 tr:not(.det) td.cs{color:var(--ink)}.fx tr:not(.det) td[data-l=Vencido]{display:none!important}
+ .cmp tfoot tr{padding:12px!important}
+ #cxc .ctl{gap:12px}#cxc .ctl label{flex:1 1 100%}#cxc .ctl label:nth-child(2){flex:1 1 45%}#cxc .dr{flex:1 1 45%;align-self:end}#cxc .dr button{width:100%;padding:0 6px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -89,7 +102,7 @@ footer{padding-block:20px 40px;border-top:1px solid var(--line);display:flex;gap
 <section id="ind" hidden>
   <div id="iG">
   <div class="kp" id="k1"></div>
-  <h2>¿Cuánto tiempo llevan sin pagar?</h2><p class="mut">Toca una barra para ver qué clientes son.</p><ul class="rg" id="rg"></ul><p class="mut" id="dif"></p>
+  <h2>¿Cuánto tiempo llevan sin pagar?</h2><p class="mut">Toca una barra para ver qué clientes son.</p><ul class="rg tb" id="rg"></ul><p class="mut" id="dif"></p>
   <h2>Mes por mes</h2><div class="sc"><table id="tm"></table></div>
   <h2>Por tienda</h2><div class="sc"><table id="tt"></table></div>
   <details><summary id="rs"></summary><ul id="rl"></ul></details>
@@ -100,11 +113,12 @@ footer{padding-block:20px 40px;border-top:1px solid var(--line);display:flex;gap
    <p class="mut" id="iN"></p><div class="sc"><table id="tb"></table></div></div>
 </section>
 <section id="cxc" hidden>
-  <div class="ctl"><label class="an" style="flex:1 1 320px">Buscar cliente<input type="search" id="bus" placeholder="Nombre o código"></label><label>Ordenar por<select id="ord"></select></label><div class="ops"><button id="dir"></button></div></div>
-  <div id="vVen"><h2>Vendedores</h2><p class="mut">Toca un vendedor para ver a sus clientes.</p><div class="sc"><table id="tv" class="cmp"></table></div></div>
+  <div class="ctl"><label class="an" style="flex:1 1 320px">Buscar cliente<input type="search" id="bus" placeholder="Nombre o código"></label><label>Ordenar por<select id="ord"></select></label><div class="ops dr"><button id="dir"></button></div></div>
+  <div id="vVen"><h2>Vendedores</h2><p class="mut">Toca un vendedor para ver a sus clientes.</p><p class="ley sm" id="ley"></p><div class="sc"><table id="tv" class="cmp"></table></div></div>
   <div id="vCli"><div class="ops"><button id="atras">← Todos los vendedores</button></div>
-   <h2 id="tcT" style="margin:22px 0 14px"></h2><div class="kp" id="k2"></div><ul class="rg sm" id="rg2" style="margin-top:14px"></ul>
-   <div class="ctl" style="margin:22px 0"><label>Mostrar<select id="ran"><option value="">Todos los clientes</option><option value="v">Solo con saldo vencido</option><option value="5">Más de 90 días</option><option value="4">61 a 90 días</option><option value="3">31 a 60 días</option><option value="2">16 a 30 días</option><option value="1">1 a 15 días</option><option value="0">Por vencer</option><option value="L">Pasaron su límite</option></select></label></div>
+   <h2 id="vN" style="margin:18px 0 4px"></h2><p class="mut">Toca una barra para ver solo esos clientes.</p><ul class="rg tb" id="rg2"></ul>
+   <div class="ctl" style="margin:16px 0"><label>Mostrar<select id="ran"><option value="">Todos los clientes</option><option value="v">Solo con saldo vencido</option><option value="5">Más de 90 días</option><option value="4">61 a 90 días</option><option value="3">31 a 60 días</option><option value="2">16 a 30 días</option><option value="1">1 a 15 días</option><option value="0">Por vencer</option><option value="L">Pasaron su límite</option></select></label></div>
+   <h2 id="tcT" style="margin:18px 0 10px"></h2><div class="kp k2" id="k2"></div>
    <p class="mut">Toca un cliente para ver sus facturas.</p><div class="sc"><table id="tc" class="cmp"></table></div><button class="mas" id="mc" style="margin-top:16px"></button></div>
 </section>
 <section id="pre" hidden>
@@ -249,11 +263,12 @@ function mensaje(x,k,c){
   return L.join('\n');
 }
 // ---- ordenar columnas
+const apil=b=>'<span class="ap" aria-hidden="true">'+b.map((x,i)=>x>=1?'<i style="flex:'+x+' 0 0;background:var(--c'+i+')"></i>':'').join('')+'</span>';
 const OC=[['n','Nombre'],['s','Saldo total'],['v','Vencido'],...R.map((x,i)=>[String(i),x])];
 const val=(o,k)=>k==='s'?o.s:k==='v'?ven_(o.b):o.b[k];
 const ordena=(L,nom)=>L.sort((a,b)=>{if(oC==='n')return oD*nom(a).localeCompare(nom(b));const x=val(a,oC),y=val(b,oC),p=Math.abs(x)<1,q=Math.abs(y)<1;return p!==q?(p?1:-1):oD*(x-y)||nom(a).localeCompare(nom(b))});
 const cabO=a=>'<thead><tr>'+OC.map(([k,t])=>'<th'+(k===oC?' aria-sort="'+(oD<0?'descending':'ascending')+'"':'')+'><button data-o="'+k+'">'+(k==='n'?a:t)+(k===oC?(oD<0?' ▼':' ▲'):'')+'</button></th>').join('')+'</tr></thead>';
-const celO=(b,s)=>{const h=cel(b,s);if(!/^\d$/.test(oC))return h;let i=-1;return h.replace(/<td class="r/g,m=>++i===+oC?'<td class="cs r':m)};
+const celO=(b,s,c=oC)=>{const h=cel(b,s);if(!/^\d$/.test(c))return h;let i=-1;return h.replace(/<td class="r/g,m=>++i===+c?'<td class="cs r':m)};
 function poneOrden(k,d){oC=k;oD=d;nc=TOPE;pintar()}
 function cxc(){
   $('ord').innerHTML=OC.map(([k,t])=>'<option value="'+k+'"'+(k===oC?' selected':'')+'>'+t+'</option>').join('');
@@ -263,19 +278,19 @@ function cxc(){
   const tot=L=>L.reduce((a,x)=>({b:add(a.b,x.b),s:a.s+x.s}),{b:Z(),s:0});
   if(!cl){
     const vs={};c.forEach(x=>{const o=vs[x.v]=vs[x.v]||{b:Z(),s:0,n:0};o.b=add(o.b,x.b);o.s+=x.s;if(x.s>0)o.n++});
-    const T=tot(c);
-    $('tv').innerHTML=cabO('Vendedor')+'<tbody>'+ordena(Object.keys(vs).map(k=>({k,...vs[k]})),o=>o.k).map(o=>o.k).map(k=>'<tr data-k="'+esc(k)+'"><td><button class="lnk">'+esc(k)+'</button><small>'+vs[k].n+(vs[k].n===1?' cliente debe':' clientes deben')+'</small></td>'+celO(vs[k].b,vs[k].s)+'</tr>').join('')+'</tbody>'+pie(T.b,T.s);
+    const T=tot(c);$('ley').innerHTML=R.map((x,i)=>'<span><i style="background:var(--c'+i+')"></i>'+x+'</span>').join('');
+    $('tv').innerHTML=cabO('Vendedor')+'<tbody>'+ordena(Object.keys(vs).map(k=>({k,...vs[k]})),o=>o.k).map(o=>o.k).map(k=>'<tr data-k="'+esc(k)+'"><td><button class="lnk">'+esc(k)+'</button><small>'+vs[k].n+(vs[k].n===1?' cliente debe':' clientes deben')+'</small>'+apil(vs[k].b)+'</td>'+celO(vs[k].b,vs[k].s)+'</tr>').join('')+'</tbody>'+pie(T.b,T.s);
     return}
   const r=$('ran').value;
   const B=c.filter(x=>(!ven||x.v===ven)&&(!q||(x.n+' '+x.c).toUpperCase().includes(q))&&Math.abs(x.s)>=1);
   const F=B.filter(x=>r===''||(r==='L'?x.l>0&&x.s>x.l:r==='v'?ven_(x.b)>=1:x.b[r]>=1));
   ordena(F,x=>x.n);
-  const S=tot(F),V=ven_(S.b);
+  const S=tot(F),V=ven_(S.b),fx=/^\d$/.test(r),de=r===''?'':r==='v'?' con saldo vencido':r==='L'?' que pasaron su límite':r==='0'?' por vencer':r==='5'?' con más de 90 días':' de '+R[r];
   $('atras').textContent=ven?'← Todos los vendedores':'← Quitar búsqueda';
-  $('tcT').textContent=(ven||'Búsqueda')+': '+F.length+(F.length===1?' cliente':' clientes');
-  $('k2').innerHTML='<div><span>Saldo total</span><b>'+M(S.s)+'</b></div><div><span>Vencido</span><b class="rj">'+M(V)+'</b><small>'+P(V,sum(S.b))+'</small></div>';
-  $('rg2').innerHTML=lista(S.b,R);
-  $('tc').innerHTML=cabO('Cliente')+'<tbody>'+F.slice(0,nc).map(x=>{const id=x.t+x.c+x.n,ex=x.l>0&&x.s>x.l;return '<tr data-k="'+esc(id)+'"><td><button class="lnk" aria-expanded="'+(ab===id)+'">'+esc(x.n)+'</button>'+(ven?'':'<small>'+esc(x.v)+'</small>')+(ex?'<small class="rj">Pasó su límite por '+M(x.s-x.l)+'</small>':'')+(x.s<=-1?'<small>Saldo a favor del cliente</small>':'')+'</td>'+celO(x.b,x.s)+'</tr>'+(ab===id?docs(x):'')}).join('')+'</tbody>'+pie(S.b,S.s);
+  $('vN').textContent=ven||'Búsqueda';$('tcT').textContent=F.length+(F.length===1?' cliente':' clientes')+de;$('tc').classList.toggle('fx',fx);$('tc').classList.toggle('f0',r==='0');
+  $('k2').innerHTML='<div><span>Saldo total</span><b>'+M(S.s)+'</b></div>'+(fx?'<div><span>'+(r==='0'?R[0]:'Debe '+(r==='5'?'a más de 90 días':'de '+R[r]))+'</span><b'+(r==='0'?'':' class="rj"')+'>'+M(S.b[r])+'</b></div>':'<div><span>Vencido</span><b class="rj">'+M(V)+'</b></div>');
+  $('rg2').innerHTML=lista(tot(B).b,R).replace(/<li>/g,'<li><button>').replace(/<\/li>/g,'</button></li>');[...$('rg2').children].forEach((l,i)=>l.firstChild.setAttribute('aria-pressed',r===String(i)));
+  $('tc').innerHTML=cabO('Cliente')+'<tbody>'+F.slice(0,nc).map(x=>{const id=x.t+x.c+x.n,ex=x.l>0&&x.s>x.l;return '<tr data-k="'+esc(id)+'"><td><button class="lnk" aria-expanded="'+(ab===id)+'">'+esc(x.n)+'</button>'+(ven?'':'<small>'+esc(x.v)+'</small>')+(ex?'<small class="rj">Pasó su límite por '+M(x.s-x.l)+'</small>':'')+(x.s<=-1?'<small>Saldo a favor del cliente</small>':'')+apil(x.b)+'</td>'+celO(x.b,x.s,fx?r:oC)+'</tr>'+(ab===id?docs(x):'')}).join('')+'</tbody>'+'<tfoot><tr><td>Total</td>'+celO(S.b,S.s,fx?r:oC)+'</tr></tfoot>';
   mas_('mc',F.length,nc);
 }
 const mas_=(i,n,v)=>{$(i).hidden=n<=v;$(i).textContent='Ver todos ('+n+')'};
@@ -314,14 +329,17 @@ const arriba=()=>scrollTo(0,0);
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;ran=-1;pintar();arriba()}};
 $('ref').onclick=()=>pedir('refrescar',0);
 $('tienda').onclick=e=>{const b=e.target.closest('button');if(b){tda=b.dataset.x;pintar()}};
-for(const i of ['grupo','ran','de','ha','ven2','iV'])$(i).onchange=()=>{nc=np=TOPE;pintar()};
+const filtra=()=>{const v=$('ran').value;oC=/^[\dv]$/.test(v)?v:'s';oD=-1;nc=TOPE;ab='';pintar()};
+$('ran').onchange=filtra;
+$('rg2').onclick=e=>{const l=e.target.closest('li');if(!l)return;const i=String([...$('rg2').children].indexOf(l));$('ran').value=$('ran').value===i?'':i;filtra();$('tcT').scrollIntoView({block:'start'})};
+for(const i of ['grupo','de','ha','ven2','iV'])$(i).onchange=()=>{nc=np=TOPE;pintar()};
 $('bus').oninput=()=>{nc=TOPE;pintar()};
-$('atras').onclick=()=>{ven='';ab='';$('bus').value='';$('ran').value='';nc=TOPE;pintar();arriba()};
+$('atras').onclick=()=>{ven='';ab='';$('bus').value='';$('ran').value='';oC='s';oD=-1;nc=TOPE;pintar();arriba()};
 $('ord').onchange=()=>poneOrden($('ord').value,$('ord').value==='n'?1:-1);$('dir').onclick=()=>poneOrden(oC,-oD);
 const clicO=e=>{const b=e.target.closest('[data-o]');if(!b)return false;const k=b.dataset.o;poneOrden(k,k===oC?-oD:k==='n'?1:-1);return true};
 $('rg').onclick=e=>{const l=e.target.closest('li');if(l){ran=[...$('rg').children].indexOf(l);$('iV').value='';pintar();arriba()}};
 $('atI').onclick=()=>{ran=-1;pintar();arriba()};
-$('tv').onclick=e=>{if(clicO(e))return;const r=e.target.closest('tr[data-k]');if(r){ven=r.dataset.k;ab='';nc=TOPE;pintar();arriba()}};
+$('tv').onclick=e=>{if(clicO(e))return;const r=e.target.closest('tr[data-k]');if(r){ven=r.dataset.k;ab='';$('ran').value='';nc=TOPE;pintar();arriba()}};
 $('tc').onclick=e=>{if(clicO(e)||e.target.closest('a'))return;const r=e.target.closest('tr[data-k]');if(r){ab=ab===r.dataset.k?'':r.dataset.k;pintar()}};
 $('mc').onclick=()=>{nc=1e4;pintar()};$('mp').onclick=()=>{np=1e4;pintar()};
 $('seg').onclick=e=>{const n=+e.target.dataset.d;if(n){rango($('de').value?nd($('de').value):HOY,n);np=TOPE;pintar()}};
