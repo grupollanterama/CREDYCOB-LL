@@ -79,7 +79,7 @@ footer{padding-block:20px 40px;border-top:1px solid var(--line);display:flex;gap
 <header><div class="w top"><div><h1>Crédito y cobranza</h1><p id="corte">Cargando…</p></div><button id="ref">Actualizar</button></div></header>
 <nav><div class="w" role="tablist"><button role="tab" data-t="ind">Indicador</button><button role="tab" data-t="cxc">Cuentas por cobrar</button><button role="tab" data-t="pre">Presupuesto</button></div></nav>
 <div id="aviso" hidden><div class="w"></div></div>
-<div class="w fil"><div class="ops" id="tienda" role="group" aria-label="Tienda"></div><label class="chk"><input type="checkbox" id="grupo" checked> Incluir empresas del grupo</label></div>
+<div class="w fil"><div class="ops" id="tienda" role="group" aria-label="Tienda"></div><label class="chk"><input type="checkbox" id="grupo" checked> Incluir Llanterama Hidalguense</label></div>
 <main class="w">
 <section id="ind" hidden>
   <div class="kp" id="k1"></div>
@@ -224,7 +224,7 @@ function cxc(){
   $('tcT').textContent=(ven||'Búsqueda')+': '+F.length+(F.length===1?' cliente':' clientes');
   $('k2').innerHTML='<div><span>Saldo total</span><b>'+M(S.s)+'</b></div><div><span>Vencido</span><b class="rj">'+M(V)+'</b><small>'+P(V,sum(S.b))+'</small></div>';
   $('rg2').innerHTML=lista(S.b,R);
-  $('tc').innerHTML=cab('Cliente')+'<tbody>'+F.slice(0,nc).map(x=>{const id=x.t+x.c+x.n,ex=x.l>0&&x.s>x.l;return '<tr data-k="'+esc(id)+'"><td><button class="lnk" aria-expanded="'+(ab===id)+'">'+esc(x.n)+'</button>'+(ven?'':'<small>'+esc(x.v)+'</small>')+(ex?'<small class="rj">Pasó su límite por '+M(x.s-x.l)+'</small>':'')+'</td>'+cel(x.b,x.s)+'</tr>'+(ab===id?docs(x):'')}).join('')+'</tbody>'+pie(S.b,S.s);
+  $('tc').innerHTML=cab('Cliente')+'<tbody>'+F.slice(0,nc).map(x=>{const id=x.t+x.c+x.n,ex=x.l>0&&x.s>x.l;return '<tr data-k="'+esc(id)+'"><td><button class="lnk" aria-expanded="'+(ab===id)+'">'+esc(x.n)+'</button>'+(ven?'':'<small>'+esc(x.v)+'</small>')+(ex?'<small class="rj">Pasó su límite por '+M(x.s-x.l)+'</small>':'')+(x.s<=-1?'<small>Saldo a favor del cliente</small>':'')+'</td>'+cel(x.b,x.s)+'</tr>'+(ab===id?docs(x):'')}).join('')+'</tbody>'+pie(S.b,S.s);
   mas_('mc',F.length,nc);
 }
 const mas_=(i,n,v)=>{$(i).hidden=n<=v;$(i).textContent='Ver todos ('+n+')'};
