@@ -113,7 +113,7 @@ footer{padding-block:20px 40px;border-top:1px solid var(--line);display:flex;gap
    <p class="mut" id="iN"></p><div class="sc"><table id="tb"></table></div></div>
 </section>
 <section id="cxc" hidden>
-  <div class="ctl"><label class="an" style="flex:1 1 320px">Buscar cliente<input type="search" id="bus" placeholder="Nombre o código"></label><label>Ordenar por<select id="ord"></select></label><div class="ops dr"><button id="dir"></button></div></div>
+  <div class="ctl"><label class="an" style="flex:1 1 320px">Buscar cliente<input type="search" id="bus" placeholder="Nombre, código o factura"></label><label>Ordenar por<select id="ord"></select></label><div class="ops dr"><button id="dir"></button></div></div>
   <div id="vVen"><h2>Vendedores</h2><p class="mut">Toca un vendedor para ver a sus clientes.</p><p class="ley sm" id="ley"></p><div class="sc"><table id="tv" class="cmp"></table></div></div>
   <div id="vCli"><div class="ops"><button id="atras">← Todos los vendedores</button></div>
    <h2 id="vN" style="margin:18px 0 4px"></h2><p class="mut">Toca una barra para ver solo esos clientes.</p><ul class="rg tb" id="rg2"></ul>
@@ -139,7 +139,7 @@ const M=n=>(n<0&&Math.round(n)?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleStrin
 const R=['Por vencer','1 a 15 días','16 a 30 días','31 a 60 días','61 a 90 días','Más de 90 días'];
 const ME=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const sum=a=>a.reduce((x,y)=>x+y,0),add=(a,b)=>a.map((x,i)=>x+b[i]),Z=()=>[0,0,0,0,0,0],ven_=b=>sum(b.slice(1));
-const D=n=>new Date(n*864e5),dl=n=>D(n).getUTCDate()+' de '+ME[D(n).getUTCMonth()],dm=n=>D(n).getUTCDate()+' '+ME[D(n).getUTCMonth()].slice(0,3);
+const D=n=>new Date(n*864e5),dl=n=>{const y=D(n).getUTCFullYear(),a=dat?D(dat.corte).getUTCFullYear():y;return D(n).getUTCDate()+' de '+ME[D(n).getUTCMonth()]+(y===a?'':' de '+y)},dm=n=>D(n).getUTCDate()+' '+ME[D(n).getUTCMonth()].slice(0,3);
 const iso=n=>D(n).toISOString().slice(0,10),nd=s=>Date.UTC(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8,10))/864e5,wd=n=>(n+4)%7;
 const mesN=m=>{const x=ME[m.slice(5)-1];return x[0].toUpperCase()+x.slice(1)+' '+m.slice(0,4)};
 const bon=t=>t.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace('Autoelectrica','Autoeléctrica');
@@ -229,10 +229,11 @@ function ind(){
   if(sl.length)a.push(sl.length+' clientes deben '+M(sum(sl.map(x=>x.s)))+' y tienen límite de crédito en $0.');
   if(re.length)a.push(re.length+' clientes pasaron su límite por '+M(sum(re.map(x=>x.s-x.l)))+' en total.');
   mal.forEach(x=>a.push(x.n+': su saldo es '+M(x.s)+', pero sus rangos suman '+M(sum(x.b))+'.'));
+  a.push(...(dat.avisos||[]));
   $('rs').textContent='Datos por revisar ('+a.length+')';$('rl').innerHTML=a.map(x=>'<li>'+esc(x)+'</li>').join('');
 }
 // ---- clientes de una barra
-const viejo=(x,k)=>{const o=x.x.find(y=>y.k===k),f=o?o.f.filter(z=>z[2]>0):[];if(!f.length)return null;const m=f.reduce((a,z)=>z[1]<a[1]?z:a);return{f:m[0],v:m[1],d:dat.corte-m[1],e:o.e}};
+const viejo=(x,k)=>{const o=x.x.find(y=>y.k===k),f=o?o.f.filter(z=>z[2]>0):[];if(!f.length)return null;const m=f.reduce((a,z)=>z[1]<a[1]?z:a);return{f:m[0],v:m[1],d:dat.corte-m[1],e:o.e,n:f.length}};
 function deRango(){
   const c=dat.cli.filter(pasa),k=ran,o=$('iV').value,A=c.filter(x=>x.b[k]>=1),vs=[...new Set(A.map(x=>x.v))].sort();
   $('iV').innerHTML='<option value="">Todos</option>'+vs.map(x=>'<option>'+esc(x)+'</option>').join('');$('iV').value=vs.includes(o)?o:'';
@@ -241,7 +242,7 @@ function deRango(){
   $('iK').innerHTML='<div><span>'+(k?'Vencido en este rango':'Por vencer')+'</span><b'+(k?' class="rj"':'')+'>'+M(t+fav)+'</b></div><div><span>Clientes</span><b>'+L.length+'</b></div>';
   $('iN').textContent=(fav<=-1?'El total ya descuenta '+M(-fav)+' de saldos a favor de otros clientes. ':'')+'El botón abre WhatsApp con el mensaje escrito; lo puedes cambiar antes de enviarlo.';
   $('tb').innerHTML='<thead><tr><th>Cliente</th><th>Vendedor</th><th>'+(k?'Días vencido':'Próximo pago')+'</th><th>'+(k?'Saldo en este rango':'Por vencer')+'</th><th>Vencido en total</th><th>Avisar al vendedor</th></tr></thead><tbody>'+L.map(x=>{const f=viejo(x,k),q=ven_(x.b);
-    return '<tr><td><b>'+esc(x.n)+'</b><small>Código '+esc(x.c||'sin código')+' · crédito a '+x.d+' días</small></td><td data-l="Vendedor">'+esc(x.v)+'</td><td data-l="'+(k?'Días vencido':'Próximo pago')+'"><span>'+(k===5?'Más de 90':!f?(k?R[k]:'Sin fecha'):k?(f.d+' días'):dl(f.v))+(f&&!f.e&&k!==5?'<small>aprox.</small>':'')+'</span></td><td class="g" data-l="'+(k?'Saldo en este rango':'Por vencer')+'">'+M(x.b[k])+'</td><td data-l="Vencido en total"><span class="'+(q>=1?'rj':'z')+'"><b>'+M(q)+'</b></span></td><td class="w">'+boton(x,k)+'</td></tr>'}).join('')+'</tbody>';
+    return '<tr><td><b>'+esc(x.n)+'</b><small>'+(x.c?'Código '+esc(x.c)+' · ':'')+'crédito a '+x.d+' días</small></td><td data-l="Vendedor">'+esc(x.v)+'</td><td data-l="'+(k?'Días vencido':'Próximo pago')+'"><span>'+(!f?(k?R[k]:'Sin fecha'):k?f.d.toLocaleString('es-MX')+(f.d===1?' día':' días'):dl(f.v))+(f&&!f.e?'<small>aprox.</small>':'')+(f?'<small>'+f.n+(f.n===1?' factura':' facturas')+'</small>':'')+'</span></td><td class="g" data-l="'+(k?'Saldo en este rango':'Por vencer')+'">'+M(x.b[k])+'</td><td data-l="Vencido en total"><span class="'+(q>=1?'rj':'z')+'"><b>'+M(q)+'</b></span></td><td class="w">'+boton(x,k)+'</td></tr>'}).join('')+'</tbody>';
 }
 function boton(x,k){
   const c=(dat.contactos||{})[x.v];
@@ -253,7 +254,7 @@ function mensaje(x,k,c){
   if(x.b[0]>=1)L.push('*Por vencer:* '+M(x.b[0]));
   L.push('*Saldo total:* '+M(x.s),'*Crédito:* '+x.d+' días, límite '+M(x.l)+(x.l>0&&x.s>x.l?' (lo rebasa por '+M(x.s-x.l)+')':''));
   const F=x.x.filter(y=>y.e&&(q>=1?y.k>0:y.k===0)).flatMap(y=>y.f).filter(f=>f[2]>0).sort((a,b)=>a[1]-b[1]);
-  if(F.length){L.push('',q>=1?(x.b[5]>=1||x.x.some(y=>y.k&&!y.e)?'*Algunas facturas vencidas:*':'*Facturas vencidas:*'):'*Facturas por vencer:*');F.slice(0,5).forEach(f=>L.push('• '+f[0]+': '+M(f[2])+(f[1]<dat.corte?', venció el ':', vence el ')+dl(f[1])));if(F.length>5)L.push('• y '+(F.length-5)+' más')}
+  if(F.length){L.push('',q>=1?(x.x.some(y=>y.k&&!y.e)?'*Algunas facturas vencidas:*':'*Facturas vencidas:*'):'*Facturas por vencer:*');F.slice(0,10).forEach(f=>L.push('• '+f[0]+': '+M(f[2])+(f[1]<dat.corte?', venció el ':', vence el ')+dl(f[1])));if(F.length>10)L.push('• y '+(F.length-10)+' más por '+M(sum(F.slice(10).map(f=>f[2]))))}
   L.push('','Datos al '+dl(dat.corte)+'.','');
   if(q>=1){const P=['¿Qué dice el cliente? ¿Por qué no ha pagado?','¿Cuánto va a pagar y en qué fecha se compromete?','¿Qué estrategia propones para recuperarlo: pago completo, abonos por semana o visitarlo juntos?','¿Qué día lo visitas o le llamas?'];
     if(x.b[4]+x.b[5]>=1)P.push('Ya tiene más de 60 días vencido: ¿le seguimos dando crédito o solo de contado hasta que pague?');
@@ -282,7 +283,7 @@ function cxc(){
     $('tv').innerHTML=cabO('Vendedor')+'<tbody>'+ordena(Object.keys(vs).map(k=>({k,...vs[k]})),o=>o.k).map(o=>o.k).map(k=>'<tr data-k="'+esc(k)+'"><td><button class="lnk">'+esc(k)+'</button><small>'+vs[k].n+(vs[k].n===1?' cliente debe':' clientes deben')+'</small>'+apil(vs[k].b)+'</td>'+celO(vs[k].b,vs[k].s)+'</tr>').join('')+'</tbody>'+pie(T.b,T.s);
     return}
   const r=$('ran').value;
-  const B=c.filter(x=>(!ven||x.v===ven)&&(!q||(x.n+' '+x.c).toUpperCase().includes(q))&&Math.abs(x.s)>=1);
+  const B=c.filter(x=>(!ven||x.v===ven)&&(!q||((x.n+' '+x.c).toUpperCase().includes(q)||(q.length>3&&x.x.some(k=>k.f.some(f=>f[0].toUpperCase().includes(q))))))&&Math.abs(x.s)>=1);
   const F=B.filter(x=>r===''||(r==='L'?x.l>0&&x.s>x.l:r==='v'?ven_(x.b)>=1:x.b[r]>=1));
   ordena(F,x=>x.n);
   const S=tot(F),V=ven_(S.b),fx=/^\d$/.test(r),de=r===''?'':r==='v'?' con saldo vencido':r==='L'?' que pasaron su límite':r==='0'?' por vencer':r==='5'?' con más de 90 días':' de '+R[r];
@@ -290,15 +291,15 @@ function cxc(){
   $('vN').textContent=ven||'Búsqueda';$('tcT').textContent=F.length+(F.length===1?' cliente':' clientes')+de;$('tc').classList.toggle('fx',fx);$('tc').classList.toggle('f0',r==='0');
   $('k2').innerHTML='<div><span>Saldo total</span><b>'+M(S.s)+'</b></div>'+(fx?'<div><span>'+(r==='0'?R[0]:'Debe '+(r==='5'?'a más de 90 días':'de '+R[r]))+'</span><b'+(r==='0'?'':' class="rj"')+'>'+M(S.b[r])+'</b></div>':'<div><span>Vencido</span><b class="rj">'+M(V)+'</b></div>');
   $('rg2').innerHTML=lista(tot(B).b,R).replace(/<li>/g,'<li><button>').replace(/<\/li>/g,'</button></li>');[...$('rg2').children].forEach((l,i)=>l.firstChild.setAttribute('aria-pressed',r===String(i)));
-  $('tc').innerHTML=cabO('Cliente')+'<tbody>'+F.slice(0,nc).map(x=>{const id=x.t+x.c+x.n,ex=x.l>0&&x.s>x.l;return '<tr data-k="'+esc(id)+'"><td><button class="lnk" aria-expanded="'+(ab===id)+'">'+esc(x.n)+'</button>'+(ven?'':'<small>'+esc(x.v)+'</small>')+(ex?'<small class="rj">Pasó su límite por '+M(x.s-x.l)+'</small>':'')+(x.s<=-1?'<small>Saldo a favor del cliente</small>':'')+apil(x.b)+'</td>'+celO(x.b,x.s,fx?r:oC)+'</tr>'+(ab===id?docs(x):'')}).join('')+'</tbody>'+'<tfoot><tr><td>Total</td>'+celO(S.b,S.s,fx?r:oC)+'</tr></tfoot>';
+  $('tc').innerHTML=cabO('Cliente')+'<tbody>'+F.slice(0,nc).map(x=>{const id=x.t+x.c+x.n+x.v,ex=x.l>0&&x.s>x.l;return '<tr data-k="'+esc(id)+'"><td><button class="lnk" aria-expanded="'+(ab===id)+'">'+esc(x.n)+'</button>'+(ven?'':'<small>'+esc(x.v)+'</small>')+(ex?'<small class="rj">Pasó su límite por '+M(x.s-x.l)+'</small>':'')+(x.s<=-1?'<small>Saldo a favor del cliente</small>':'')+apil(x.b)+'</td>'+celO(x.b,x.s,fx?r:oC)+'</tr>'+(ab===id?docs(x):'')}).join('')+'</tbody>'+'<tfoot><tr><td>Total</td>'+celO(S.b,S.s,fx?r:oC)+'</tr></tfoot>';
   mas_('mc',F.length,nc);
 }
 const mas_=(i,n,v)=>{$(i).hidden=n<=v;$(i).textContent='Ver todos ('+n+')'};
 function docs(x){
   let s='<h3>Datos del cliente</h3><ul class="fac"><li><span>Código</span><b>'+esc(x.c||'Sin código')+'</b></li><li><span>Días de crédito</span><b>'+x.d+'</b></li><li><span>Límite de crédito</span><b>'+M(x.l)+'</b></li><li><span>Vendedor</span><b>'+esc(x.v)+'</b></li></ul><div class="sm"><h3>Cómo se reparte su saldo</h3><ul class="rg">'+lista(x.b,R)+'</ul></div>';
   s+='<p style="margin:18px 0 0">'+boton(x,0)+'</p>';
-  s+=x.x.map(k=>'<h3>Facturas: '+R[k.k].toLowerCase()+', '+M(x.b[k.k])+'</h3>'+(k.e?'':'<p class="mut">Detalle aproximado</p>')+'<ul class="fac">'+k.f.filter(f=>f[2]>0).map(f=>'<li><span>'+esc(f[0])+'<br><span class="mut">'+(f[1]<dat.corte?'Venció el ':'Vence el ')+dl(f[1])+'</span></span><b>'+M(f[2])+'</b></li>').join('')+(k.r?'<li><span>Factura no encontrada en ventas</span><b>'+M(k.r)+'</b></li>':'')+'</ul>').join('');
-  if(x.b[5]>=1)s+='<h3>Más de 90 días, '+M(x.b[5])+'</h3><p class="mut">Sin detalle de facturas por ser saldo antiguo.</p>';
+  s+=x.x.map(k=>'<h3>Facturas: '+R[k.k].toLowerCase()+', '+M(x.b[k.k])+'</h3>'+(k.e?'':'<p class="mut">Detalle aproximado</p>')+'<ul class="fac">'+k.f.filter(f=>f[2]>0).map(f=>'<li><span>'+esc(f[0])+'<br><span class="mut">'+(f[3]?'Emitida el '+dl(f[3])+'<br>':'')+(f[1]<dat.corte?'Venció el ':'Vence el ')+dl(f[1])+(f[1]<dat.corte?'<br>'+(dat.corte-f[1]).toLocaleString('es-MX')+(dat.corte-f[1]===1?' día vencida':' días vencida'):'')+'</span></span><b>'+M(f[2])+'</b></li>').join('')+(k.r?'<li><span>Factura no encontrada en ventas</span><b>'+M(k.r)+'</b></li>':'')+'</ul>').join('');
+  if(x.b[5]>=1&&!x.x.some(k=>k.k===5))s+='<h3>Más de 90 días, '+M(x.b[5])+'</h3><p class="mut">Sin detalle de facturas por ser saldo antiguo.</p>';
   return '<tr class="det"><td colspan="9">'+s+'</td></tr>';
 }
 function rango(d,n){$('de').value=iso(d);$('ha').value=iso(d+n-1)}
@@ -323,7 +324,7 @@ function pre(){
   const cola=(t,y)=>c(t,0,'Total en estas fechas','g')+'<td data-l="Ya vencido" class="'+(y>=1?'rj':'z no')+'"><b>'+M(y)+'</b></td>';
   $('tp').innerHTML='<thead><tr><th>Cliente</th>'+N.map(y=>'<th>'+y+'</th>').join('')+'<th>Total en estas fechas</th><th>Ya vencido</th></tr></thead><tbody>'+L.slice(0,np).map(o=>'<tr><td><b>'+esc(o.x.n)+'</b><small>'+esc(o.x.v)+'</small></td>'+o.w.map((m,i)=>c(m,o.e[i],N[i])).join('')+cola(o.t,o.ya)+'</tr>').join('')+'</tbody><tfoot><tr><td>Total</td>'+TW.map((m,i)=>c(m,0,N[i])).join('')+cola(tt,ty)+'</tr></tfoot>';
   mas_('mp',L.length,np);
-  $('np').textContent='Semanas de lunes a sábado; lo que vence en domingo pasa al lunes. '+(tt?P(ok,tt)+' de esta cantidad está comprobada con facturas; lo demás es aproximado. ':'')+(des>=1?'Después de estas fechas vencen otros '+M(des)+'. ':'');
+  $('np').textContent='Semanas de lunes a sábado; lo que vence en domingo pasa al lunes. '+(tt-ok>=1?P(ok,tt)+' de esta cantidad está comprobada con facturas; lo demás es aproximado. ':'')+(des>=1?'Después de estas fechas vencen otros '+M(des)+'. ':'');
 }
 const arriba=()=>scrollTo(0,0);
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;ran=-1;pintar();arriba()}};
